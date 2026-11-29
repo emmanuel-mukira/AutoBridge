@@ -202,11 +202,13 @@ export const opportunitiesApi = {
     stage: OpportunityStage,
     outcome?: OpportunityOutcome,
     confirmedSale?: ConfirmedSaleInput,
+    outcomeAt?: string,
   ) =>
     (
       await http.patch<Opportunity>(`/api/opportunities/${id}/stage`, {
         stage,
         ...(outcome ? { outcome } : {}),
+        ...(outcomeAt ? { outcomeAt } : {}),
         ...confirmedSale,
       })
     ).data,

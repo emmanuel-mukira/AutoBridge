@@ -111,14 +111,17 @@ export function useTransitionOpportunity() {
       stage,
       outcome,
       confirmedSale,
+      outcomeAt,
     }: {
       id: number;
       stage: OpportunityStage;
       outcome?: OpportunityOutcome;
       confirmedSale?: ConfirmedSaleInput;
-    }) => opportunitiesApi.transition(id, stage, outcome, confirmedSale),
+      outcomeAt?: string;
+    }) => opportunitiesApi.transition(id, stage, outcome, confirmedSale, outcomeAt),
     onSuccess: (opportunity) => {
       client.invalidateQueries({ queryKey: keys.all });
+      client.invalidateQueries({ queryKey: ["clients", opportunity.clientId, "sales-history"] });
       client.invalidateQueries({ queryKey: ["weekly-allocation"] });
       client.setQueryData(keys.detail(opportunity.id), opportunity);
       toast.success(

@@ -55,6 +55,7 @@ export function OpportunityStageDialog({
     stage: OpportunityStage,
     outcome?: OpportunityOutcome,
     confirmedSale?: ConfirmedSaleInput,
+    outcomeAt?: string,
   ) => Promise<void>;
   pending: boolean;
   error: Error | null;
@@ -65,6 +66,7 @@ export function OpportunityStageDialog({
     [opportunity?.stage],
   );
   const [stage, setStage] = useState<OpportunityStage | "">("");
+  const [closedDate, setClosedDate] = useState("");
   const [outcome, setOutcome] = useState<OpportunityOutcome | "">("");
   const [confirmedAmount, setConfirmedAmount] = useState("");
   const [confirmedCurrency, setConfirmedCurrency] = useState<Currency>("KES");
@@ -81,6 +83,7 @@ export function OpportunityStageDialog({
           : (availableStages[0] ?? ""),
       );
       setOutcome(initialOutcome ?? "");
+      setClosedDate("");
       setConfirmedAmount(initialConfirmedSale?.confirmedAmount ?? "");
       setConfirmedCurrency(
         initialConfirmedSale?.confirmedCurrency ?? opportunity?.currency ?? "KES",
@@ -115,6 +118,7 @@ export function OpportunityStageDialog({
         stage,
         outcome || undefined,
         outcome === "WON" ? { confirmedAmount, confirmedCurrency } : undefined,
+        stage === "CLOSED" && closedDate ? new Date(`${closedDate}T00:00:00`).toISOString() : undefined,
       );
     } catch {
       /* mutation error is displayed below */
@@ -156,6 +160,13 @@ export function OpportunityStageDialog({
               </SelectContent>
             </Select>
           </div>
+          {stage === "CLOSED" && (
+            <div className="space-y-2">
+              <Label htmlFor="closedDate">Actual closing date</Label>
+              <Input id="closedDate" type="date" value={closedDate} max={new Date().toLocaleDateString("en-CA")} onChange={(event) => setClosedDate(event.target.value)} />
+              <p className="text-xs text-muted-foreground">Leave blank for today. For historical purchases, enter the original closing date and select Won below. Estimated close dates do not record purchase history.</p>
+            </div>
+          )}
           {stage === "CLOSED" && (
             <div className="space-y-2">
               <Label htmlFor="outcome">Outcome *</Label>

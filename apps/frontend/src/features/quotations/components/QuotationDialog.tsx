@@ -25,8 +25,12 @@ import type { CatalogueProduct, Quotation } from "../services/quotationsApi";
 
 type DraftLine = { product: CatalogueProduct; quantity: string };
 
-const toDateInput = (value: Date | string) =>
-  new Date(value).toISOString().slice(0, 10);
+const toDateInput = (value: Date | string) => {
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
+    .toISOString()
+    .slice(0, 10);
+};
 const defaultValidUntil = () => {
   const date = new Date();
   date.setDate(date.getDate() + 14);
@@ -127,7 +131,7 @@ export function QuotationDialog({
     try {
       const input = {
           contactId: contactId === "none" ? null : Number(contactId),
-          validUntil: new Date(`${validUntil}T23:59:59.999Z`).toISOString(),
+          validUntil: new Date(`${validUntil}T23:59:59.999`).toISOString(),
           discountPercent,
           notes: notes.trim() || null,
           terms: terms.trim() || null,

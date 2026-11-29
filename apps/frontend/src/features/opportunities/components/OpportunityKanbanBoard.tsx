@@ -92,7 +92,7 @@ export function OpportunityKanbanBoard({ opportunities, displayCurrency, onEdit,
                       {columns
                         .slice(columns.findIndex((column) => column.id === opportunity.stage))
                         .map((stage) => (
-                          <SelectItem key={stage.id} value={stage.id}>
+                          <SelectItem key={stage.id} value={stage.id} disabled={stage.id === opportunity.stage}>
                             {stage.id === opportunity.stage ? `Current: ${stage.name}` : `Move to ${stage.name}`}
                           </SelectItem>
                         ))}

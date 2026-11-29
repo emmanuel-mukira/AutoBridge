@@ -45,13 +45,14 @@ export default function Opportunities() {
   };
 
   const handleStageDrop = (opportunity: Opportunity, nextStage: OpportunityStage) => {
+    if (nextStage === opportunity.stage) return;
     if (nextStage === "CLOSED") requestStageChange(opportunity, nextStage);
     else transition.mutate({ id: opportunity.id, stage: nextStage });
   };
 
-  const changeStage = async (nextStage: OpportunityStage, outcome?: OpportunityOutcome, confirmedSale?: ConfirmedSaleInput) => {
+  const changeStage = async (nextStage: OpportunityStage, outcome?: OpportunityOutcome, confirmedSale?: ConfirmedSaleInput, outcomeAt?: string) => {
     if (!stageChange) return;
-    await transition.mutateAsync({ id: stageChange.opportunity.id, stage: nextStage, outcome, confirmedSale });
+    await transition.mutateAsync({ id: stageChange.opportunity.id, stage: nextStage, outcome, confirmedSale, outcomeAt });
     setStageChange(null);
   };
 

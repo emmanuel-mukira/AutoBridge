@@ -70,6 +70,14 @@ export const TransitionOpportunitySchema = z
   .object({
     stage: z.enum(["NEW", "QUALIFYING", "PROPOSAL", "NEGOTIATION", "CLOSED"]),
     outcome: z.enum(["WON", "LOST"]).optional(),
+    outcomeAt: z
+      .string()
+      .datetime()
+      .refine(
+        (value) => new Date(value) <= new Date(),
+        "Closing date cannot be in the future",
+      )
+      .optional(),
     confirmedAmount: MoneySchema.optional(),
     confirmedCurrency: z.enum(["KES", "USD"]).optional(),
   })
@@ -79,6 +87,12 @@ export const TransitionOpportunitySchema = z
         code: z.ZodIssueCode.custom,
         path: ["outcome"],
         message: "Won or Lost is required when closing an opportunity",
+      });
+    if (value.stage !== "CLOSED" && value.outcomeAt)
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["outcomeAt"],
+        message: "Closing date can only be set when closing an opportunity",
       });
     if (value.stage !== "CLOSED" && value.outcome)
       context.addIssue({

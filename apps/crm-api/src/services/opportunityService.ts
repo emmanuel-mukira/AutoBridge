@@ -357,7 +357,7 @@ export class OpportunityService {
       data: {
         stage: input.stage,
         outcome: input.stage === "CLOSED" ? input.outcome : null,
-        outcomeAt: input.stage === "CLOSED" ? transitionAt : null,
+        outcomeAt: input.stage === "CLOSED" ? (input.outcomeAt ? new Date(input.outcomeAt) : transitionAt) : null,
         ...(input.stage === "CLOSED" && input.outcome === "WON"
           ? confirmedSaleData(
               {

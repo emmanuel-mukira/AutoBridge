@@ -58,7 +58,9 @@ export function ClientDialog({
 
   const onSubmit = async (data: ClientInput) => {
     try {
-      const saved = await saveClient.mutateAsync({ id: client?.id, input: data });
+      const { ownerId, ...details } = data;
+      const input = user?.role === "ADMIN" ? data : details;
+      const saved = await saveClient.mutateAsync({ id: client?.id, input });
       reset();
       onOpenChange(false);
       onSuccess?.(saved);

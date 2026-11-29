@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { ANALYTICS_QUERY_KEY } from "@/features/analytics/queryKeys";
 import { activitiesApi, type ActivityFilters, type FollowUpInput, type InteractionInput } from "../services/activitiesApi";
 
 const activityKey = ["activities"] as const;
@@ -29,7 +30,7 @@ function useActivityMutation<TVariables>(mutationFn: (variables: TVariables) => 
   const client = useQueryClient();
   return useMutation({
     mutationFn,
-    onSuccess: () => { client.invalidateQueries({ queryKey: activityKey }); client.invalidateQueries({ queryKey: ["weekly-allocation"] }); toast.success(success); },
+    onSuccess: () => { client.invalidateQueries({ queryKey: activityKey }); client.invalidateQueries({ queryKey: ["weekly-allocation"] }); client.invalidateQueries({ queryKey: [...ANALYTICS_QUERY_KEY, "decision-support"] }); toast.success(success); },
     onError: (error) => toast.error(error.message),
   });
 }
