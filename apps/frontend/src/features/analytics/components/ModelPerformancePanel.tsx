@@ -135,7 +135,7 @@ export function ModelPerformancePanel() {
                   margin={{ left: 0, right: 12, top: 12 }}
                 >
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} minTickGap={0} interval={0} angle={-35} textAnchor="end" height={48} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} minTickGap={12} interval="preserveStartEnd" angle={-35} textAnchor="end" height={60} />
                   <YAxis
                     allowDecimals={false}
                     tickLine={false}

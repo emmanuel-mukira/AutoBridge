@@ -196,31 +196,35 @@ export function ResearchEvaluationPanel({
               <LineChart
                 accessibilityLayer
                 data={reliability}
-                margin={{ top: 12, right: 16, bottom: 30, left: 8 }}
+                margin={{ top: 16, right: 24, bottom: 0, left: 0 }}
               >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis
                   type="number"
                   dataKey="predicted"
                   domain={[0, 1]}
-                  tickFormatter={percent}
+                  ticks={[0, 0.25, 0.5, 0.75, 1]}
+                  tickFormatter={(value: number) => `${value * 100}%`}
                   tick={{ fontSize: 10 }}
+                  height={50}
                   label={{
                     value: "Predicted win probability",
-                    position: "bottom",
-                    offset: 8,
+                    position: "insideBottom",
+                    offset: 0,
                     fontSize: 11,
                   }}
                 />
                 <YAxis
                   domain={[0, 1]}
-                  tickFormatter={percent}
-                  width={48}
+                  ticks={[0, 0.25, 0.5, 0.75, 1]}
+                  tickFormatter={(value: number) => `${value * 100}%`}
+                  width={70}
                   tick={{ fontSize: 10 }}
                   label={{
                     value: "Observed win frequency",
                     angle: -90,
                     position: "insideLeft",
+                    style: { textAnchor: "middle" },
                     fontSize: 11,
                   }}
                 />
@@ -269,9 +273,18 @@ export function ResearchEvaluationPanel({
                   dot={{ r: 4 }}
                   isAnimationActive={false}
                 />
-                <Legend />
               </LineChart>
             </ChartContainer>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+              <span className="flex items-center gap-2">
+                <span className="h-0.5 w-4 bg-primary" aria-hidden="true" />
+                Primary Random Forest
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-0.5 w-4 bg-amber-500" aria-hidden="true" />
+                Limited-history Random Forest
+              </span>
+            </div>
             <p className="text-xs text-muted-foreground">
               Dashed diagonal indicates ideal calibration. Empty probability
               bins are omitted, not treated as zero. Sigmoid calibration changed
@@ -312,23 +325,14 @@ export function ResearchEvaluationPanel({
                 accessibilityLayer
                 layout="vertical"
                 data={importance}
-                margin={{ left: 0, right: 24, bottom: 24 }}
+                margin={{ left: 0, right: 24, bottom: 0 }}
               >
                 <CartesianGrid horizontal={false} />
-                <XAxis
-                  type="number"
-                  tick={{ fontSize: 10 }}
-                  label={{
-                    value: "Mean absolute SHAP (percentage points)",
-                    position: "bottom",
-                    fontSize: 10,
-                    offset: 5,
-                  }}
-                />
+                <XAxis type="number" tick={{ fontSize: 10 }} />
                 <YAxis
                   type="category"
                   dataKey="label"
-                  width={125}
+                  width={140}
                   tick={{ fontSize: 10 }}
                 />
                 <ChartTooltip
@@ -354,6 +358,9 @@ export function ResearchEvaluationPanel({
                 />
               </BarChart>
             </ChartContainer>
+            <p className="text-center text-xs text-muted-foreground">
+              Mean absolute SHAP (percentage points)
+            </p>
             <p className="text-sm text-muted-foreground">
               {modelName === "Fallback RF"
                 ? "Opportunity amount and route to market account for approximately 90.2%"
@@ -479,7 +486,7 @@ export function ResearchEvaluationPanel({
               <LineChart
                 accessibilityLayer
                 data={runtime}
-                margin={{ left: 0, right: 16, bottom: 20 }}
+                margin={{ top: 8, left: 0, right: 24, bottom: 0 }}
               >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis
@@ -487,23 +494,28 @@ export function ResearchEvaluationPanel({
                   type="number"
                   domain={[10, 200]}
                   ticks={[10, 25, 50, 100, 200]}
+                  tick={{ fontSize: 10 }}
+                  minTickGap={12}
+                  height={50}
                   label={{
                     value: "Candidate activities",
-                    position: "bottom",
-                    offset: 3,
+                    position: "insideBottom",
+                    offset: 0,
                     fontSize: 11,
                   }}
                 />
                 <YAxis
-                  width={48}
+                  width={70}
+                  tick={{ fontSize: 10 }}
                   label={{
                     value: "Time (ms)",
                     angle: -90,
                     position: "insideLeft",
+                    style: { textAnchor: "middle" },
                     fontSize: 11,
                   }}
                 />
-                <Legend verticalAlign="top" />
+                <Legend verticalAlign="top" height={36} />
                 <ChartTooltip
                   content={
                     <ChartTooltipContent

@@ -511,11 +511,19 @@ export function OpportunityDialog({
                       <Controller
                         name="productSubgroupId"
                         control={control}
+                        defaultValue={
+                          representedSubgroups.length === 1
+                            ? String(representedSubgroups[0].id)
+                            : ""
+                        }
                         rules={{ required: true }}
                         render={({ field }) => (
                           <Select
                             value={field.value}
-                            onValueChange={field.onChange}
+                            onValueChange={(value) => {
+                              // Radix can emit an empty value when this conditional select mounts.
+                              if (value) field.onChange(value);
+                            }}
                             disabled={representedSubgroups.length === 1}
                           >
                             <SelectTrigger id="productSubgroupId">

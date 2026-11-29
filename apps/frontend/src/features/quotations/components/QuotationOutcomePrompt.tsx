@@ -31,12 +31,14 @@ export function QuotationOutcomePrompt({
     stage: OpportunityStage,
     outcome?: OpportunityOutcome,
     confirmedSale?: ConfirmedSaleInput,
+    outcomeAt?: string,
   ) => {
     await transition.mutateAsync({
       id: opportunity.id,
       stage,
       outcome,
       confirmedSale,
+      outcomeAt,
     });
     setRequestedOutcome(null);
   };
